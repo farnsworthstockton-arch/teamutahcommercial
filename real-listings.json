@@ -292,17 +292,14 @@
   },
   {
     "address": "1145 Washington Blvd, Ogden",
-    "parcel_id": "12-110-0058",
     "type": "Retail",
-    "section": "FOR SALE",
-    "status": "Pending",
+    "section": "PAST PROJECTS",
+    "status": "Closed",
     "acres": 0.23,
     "sf": 3980,
-    "price": 1550000,
-    "capRate": "6.78%",
+    "price": null,
     "photo": "photos/washington-1145/1-exterior-corner.jpg",
     "om": "oms/1145-s-washington-blvd-ogden-om.pdf",
-    "crexi": "https://www.crexi.com/properties/2632420/utah-1145-washington-blvd-ogden-ut-84404-4966",
     "loopnet": ""
   },
   {
@@ -418,19 +415,6 @@
     "price": null,
     "photo": "photos/lease-southgate-draper/1-exterior.jpg",
     "om": "photos/lease-southgate-draper/Southgate-Office-Park-OM.pdf",
-    "loopnet": ""
-  },
-  {
-    "address": "1145 Washington Blvd, Ogden - Suite 1",
-    "parcel_id": "12-110-0058",
-    "type": "Retail",
-    "section": "FOR LEASE",
-    "acres": null,
-    "sf": 1526,
-    "price": 26.0,
-    "photo": "photos/washington-1145/2-aerial.jpg",
-    "om": "oms/1145-s-washington-blvd-ogden-om.pdf",
-    "crexi": "https://www.crexi.com/properties/2632420/utah-1145-washington-blvd-ogden-ut-84404-4966",
     "loopnet": ""
   },
   {
