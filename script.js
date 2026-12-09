@@ -87,6 +87,12 @@ function displayStatusLabel(status) {
     return status;
 }
 
+// 'SOLD' or 'LEASED' only when the data says so; '' when it doesn't.
+function dealKind(status) {
+    const label = displayStatusLabel(status);
+    return label === 'SOLD' || label === 'LEASED' ? label : '';
+}
+
 // Initialize the application
 async function init() {
     console.log('Team Utah Commercial website initializing...');
@@ -211,6 +217,59 @@ async function loadProperties() {
     populateTypeFilter();
     injectListingsSchema();
     updateHeroStats();
+    renderDealStrip();
+}
+
+// "Sold & Leased by Our Team": a slow-moving strip of closed deals, built from the data.
+// Only deals tagged sold or leased are listed. It pauses on hover, on keyboard focus and with
+// its own button, and sits still (scrollable) for visitors who turn motion off.
+function renderDealStrip() {
+    const strip = document.getElementById('dealStrip');
+    const track = document.getElementById('dealStripTrack');
+    if (!strip || !track) return;
+    const deals = allProperties.filter(p => p.section === 'PAST PROJECTS' && dealKind(p.status));
+    if (deals.length < 3) { strip.hidden = true; return; }
+
+    const buildSet = (copy) => {
+        const set = document.createElement('div');
+        set.className = 'deal-strip-set';
+        if (copy) set.setAttribute('aria-hidden', 'true');
+        deals.forEach(p => {
+            const a = document.createElement('a');
+            a.className = 'deal-strip-item';
+            a.href = '#past-projects-section';
+            if (copy) a.tabIndex = -1;
+            const kind = document.createElement('span');
+            const k = dealKind(p.status);
+            kind.className = 'deal-kind deal-kind-' + k.toLowerCase();
+            kind.textContent = k;
+            a.appendChild(kind);
+            a.appendChild(document.createTextNode(' ' + p.address));
+            set.appendChild(a);
+        });
+        return set;
+    };
+    track.innerHTML = '';
+    track.appendChild(buildSet(false));
+    const reduced = window.TUCMotion ? TUCMotion.reduced : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    strip.hidden = false;
+    if (reduced) { strip.classList.add('is-still'); return; }
+    track.appendChild(buildSet(true)); // second copy makes the loop seamless
+    // steady reading speed (~40px a second), whatever the number of deals
+    const setWidth = track.firstChild.getBoundingClientRect().width;
+    track.style.setProperty('--deal-dur', Math.max(20, Math.round(setWidth / 40)) + 's');
+    strip.classList.add('is-moving');
+
+    const btn = document.getElementById('dealStripToggle');
+    if (btn) {
+        btn.hidden = false;
+        btn.addEventListener('click', () => {
+            const paused = strip.classList.toggle('is-paused');
+            btn.setAttribute('aria-pressed', String(paused));
+            btn.setAttribute('aria-label', paused ? 'Play the moving list of deals' : 'Pause the moving list of deals');
+            btn.innerHTML = paused ? '<i class="fas fa-play" aria-hidden="true"></i>' : '<i class="fas fa-pause" aria-hidden="true"></i>';
+        });
+    }
 }
 
 // Fill the hero stat strip with live numbers from the data
@@ -468,6 +527,9 @@ function renderProperties() {
     if (revealNow) {
         cardsRevealed = true;
         TUCMotion.reveal(document.querySelectorAll('#propertiesGrid .property-card, #pendingGrid .property-card, #pastProjectsGrid .property-card, .team-member'));
+        // red accent bars grow in under the headings, and SOLD / LEASED stamps land on closed deals
+        document.querySelectorAll('.section-header, .pending-section h2, .team-section h2, .deal-stamp')
+            .forEach(el => TUCMotion.drawOnView(el));
     }
 
     // Header menu links (#for-sale, #for-lease, #past-projects-section, #team-section) point at
@@ -509,9 +571,13 @@ function createPropertyCard(property) {
     const hasDetailPage = isEagleMtn || hasUniqueDetail;
     const detailHref = isEagleMtn ? 'eagle-mountain.html' : (hasUniqueDetail ? `listing.html?address=${encodeURIComponent(property.address)}` : null);
 
+    // Closed deals the data tags as sold or leased get a rubber stamp instead of the corner label.
+    // Untagged past projects keep their "PAST PROJECT" label: we never guess which way a deal went.
+    const stampKind = isPastProject ? dealKind(property.status) : '';
     const imageContent = `
         <div class="property-type">${typeName}</div>
-        ${property.status ? `<div class="property-status">${displayStatusLabel(property.status)}</div>` : `<div class="property-section">${sectionLabel}</div>`}
+        ${stampKind ? `<div class="deal-stamp deal-stamp-${stampKind.toLowerCase()}" aria-hidden="true">${stampKind}</div><span class="tuc-sr-only">${stampKind}</span>`
+            : property.status ? `<div class="property-status">${displayStatusLabel(property.status)}</div>` : `<div class="property-section">${sectionLabel}</div>`}
     `;
 
     card.innerHTML = `

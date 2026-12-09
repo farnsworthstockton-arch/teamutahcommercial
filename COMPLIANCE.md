@@ -6,6 +6,37 @@ re-checked. Newest first.
 
 ---
 
+## 2026-12-09 — RE/MAX-colour accents (stamps, Sold & Leased strip, confetti)
+
+**What changed.** Six small motion touches in the site's existing RE/MAX red and blue:
+1. Red bars grow in under the section headings.
+2. Closed deals get a SOLD or LEASED stamp.
+3. The homepage has a slow "Sold & Leased by Our Team" strip.
+4. A light sweeps once across the #1 badge.
+5. A red-and-blue ring appears around a team photo when the visitor points at it.
+6. A short red, white and blue confetti burst plays after a lead form is confirmed sent.
+
+Files: `script.js`, `style.css`, `index.html`, `inquiry.js`. It touches a lead form (the confetti), so it is logged here.
+
+| # | Rule | Result | Notes |
+|---|------|--------|-------|
+| 1 | RE/MAX brand standards (balloon logo) | Pass | No RE/MAX logo or balloon is moved, recoloured, animated or overlapped. The new pieces are our own shapes in the colours the site already uses (#DC1C2E red, #003DA5 blue). The clickable flaming balloon idea is **on hold**: changing or animating the balloon logo needs written approval from standards@remax.com. |
+| 2 | Utah blind-ad rule, R162-2f-401h (brokerage named) | Pass, unchanged | The header, disclaimer and footer still name REMAX Associates on every page that changed. |
+| 3 | Truthful advertising: NAR Code of Ethics Article 12 and Standard of Practice 12-7 | Pass | Stamps and the strip only show deals the listings data already labels SOLD or LEASED in the site's existing "Sold and Leased" section, so this adds no new claims. Past deals with no sold/leased tag keep their "PAST PROJECT" label: we never guess. **Rule for the team:** only tag a deal Sold or Leased if the team was the listing broker or the buyer's/tenant's broker. If a deal was closed at another brokerage, say so (NAR case interpretations 12-25 and 12-26). |
+| 4 | Lead forms | Pass, unchanged | The confetti is decoration only. It plays only after the team's server confirms the lead arrived, never on the email-app fallback. Nothing changed about what is collected, where it goes or how long it is kept. No new outside services. If the confetti code ever fails, it is caught and the send still finishes. |
+| 5 | Accessibility: moving content (WCAG 2.2.2 Pause, Stop, Hide) | Pass | The strip moves for more than 5 seconds, so it has a pause/play button. It also pauses on hover and keyboard focus. Its repeated copy is hidden from screen readers and from the Tab key. The other motions last under 2 seconds and run once. |
+| 6 | Accessibility: reduce motion and flashing (WCAG 2.3.1, 2.3.3) | Pass | With "reduce motion" turned on there is no shine, no confetti and no growing or landing animation, and the strip stands still (it can be scrolled by hand). Nothing flashes. The stamps have screen-reader text. |
+| 7 | Licences of anything new | Pass | No new images, fonts, music, data, voices or AI models. The three icons (handshake, pause, play) come from Font Awesome Free, which the site already loads. All code is our own. |
+| 8 | Privacy policy still accurate | Pass | No trackers, cookies or outside services were added. |
+| 9 | AI disclosure (Utah AI Policy Act) | n/a | No AI-generated content or AI chat in this change. |
+| 10 | Nothing sent for anyone without consent | Pass | Every test faked the lead server inside the test browser, and Chrome was also set to block any real request to it. 0 leads went out. Robert got nothing. |
+
+**Sources checked 2026-12-09:**
+- NAR Code of Ethics: [2026 Code of Ethics & Standards of Practice](https://www.nar.realtor/about-nar/governing-documents/code-of-ethics/2026-code-of-ethics-standards-of-practice) and [Article 12 case interpretations](https://www.nar.realtor/code-of-ethics-and-arbitration-manual/case-interpretations-related-to-article-12)
+- RE/MAX logo rules: 2025 U.S. & Canada Brand Standards Supplement and the 2023 Graphic Standards Manual (read 2026-11-19)
+
+---
+
 ## 2026-11-19 — Lead forms send straight to the team (lead inbox)
 
 **What changed.** The 14 lead forms (1031 exchange, buyer qualification, closing costs, due

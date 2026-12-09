@@ -1376,3 +1376,177 @@ footer {
 @media print {
     .tuc-reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* ============================================================
+   REMAX-COLOR ACCENTS (Dec 2026) — brand colours only; no REMAX
+   logo or balloon is moved or changed (brand standards forbid it).
+   Start states are only set by script (.tuc-draw-ready), so a
+   visitor without script, or with "reduce motion", sees the end state.
+   ============================================================ */
+
+/* 1. Red accent bars grow in from the left under section headings */
+.team-section h2::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin: 0.7rem auto 0;
+    background: var(--remax-red);
+    border-radius: 2px;
+}
+.section-header.tuc-draw-ready::before,
+.pending-section h2.tuc-draw-ready::before,
+.team-section h2.tuc-draw-ready::after {
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+}
+.team-section h2.tuc-draw-ready::after { transform-origin: center; }
+.section-header.is-drawn::before,
+.pending-section h2.is-drawn::before,
+.team-section h2.is-drawn::after { transform: scaleX(1); }
+
+/* 2. SOLD / LEASED rubber stamp on closed deals */
+.deal-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 1.55rem;
+    letter-spacing: 4px;
+    line-height: 1;
+    padding: 0.45rem 1rem 0.4rem 1.25rem;
+    color: var(--remax-red);
+    background: rgba(255, 255, 255, 0.9);
+    border: 3px solid currentColor;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9), inset 0 0 0 4px currentColor, 0 6px 18px rgba(6, 28, 74, 0.25);
+    pointer-events: none;
+}
+.deal-stamp-leased { color: var(--remax-blue); }
+.deal-stamp.tuc-draw-ready { opacity: 0; }
+.deal-stamp.tuc-draw-ready.is-drawn { animation: tucStamp 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.35s both; }
+@keyframes tucStamp {
+    from { opacity: 0; transform: translate(-50%, -50%) rotate(-18deg) scale(1.9); }
+    70%  { opacity: 1; transform: translate(-50%, -50%) rotate(-11deg) scale(0.94); }
+    to   { opacity: 1; transform: translate(-50%, -50%) rotate(-12deg) scale(1); }
+}
+
+/* 3. "Sold & Leased by Our Team" moving strip */
+.deal-strip {
+    max-width: 1200px;
+    margin: 0 auto 0.5rem;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.deal-strip[hidden] { display: none; }
+.deal-strip-label {
+    flex: none;
+    font-family: var(--font-head);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: white;
+    background: var(--remax-red);
+    padding: 0.5rem 0.8rem;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+.deal-strip-window {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.deal-strip-track { display: flex; width: max-content; }
+.deal-strip.is-moving .deal-strip-track { animation: tucDealScroll var(--deal-dur, 40s) linear infinite; }
+.deal-strip.is-moving:hover .deal-strip-track,
+.deal-strip.is-moving:focus-within .deal-strip-track,
+.deal-strip.is-paused .deal-strip-track { animation-play-state: paused; }
+@keyframes tucDealScroll { to { transform: translateX(-50%); } }
+.deal-strip-set { display: flex; flex: none; }
+.deal-strip-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.4rem 0.6rem 0;
+    margin-right: 0.2rem;
+    white-space: nowrap;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--dark);
+    text-decoration: none;
+}
+.deal-strip-item:hover, .deal-strip-item:focus-visible { color: var(--remax-blue); text-decoration: underline; }
+.deal-kind {
+    font-family: var(--font-head);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: white;
+    padding: 0.2rem 0.45rem;
+    border-radius: 3px;
+}
+.deal-kind-sold { background: var(--remax-red); }
+.deal-kind-leased { background: var(--remax-blue); }
+.deal-strip-toggle {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--remax-blue);
+    cursor: pointer;
+}
+.deal-strip-toggle:hover, .deal-strip-toggle:focus-visible { background: var(--remax-blue); color: white; }
+.deal-strip.is-still .deal-strip-window { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 640px) {
+    .deal-strip { flex-wrap: wrap; gap: 0.4rem; }
+    .deal-strip-window { flex-basis: calc(100% - 46px); }
+}
+
+/* 4. One sweep of light across the red #1 badge, after the hero words arrive */
+.hero-motion .hero-tagline { position: relative; overflow: hidden; }
+.hero-motion .hero-tagline::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: translateX(-130%) skewX(-20deg);
+    animation: tucShine 1.1s ease-in-out 1.1s both;
+    pointer-events: none;
+}
+@keyframes tucShine { to { transform: translateX(260%) skewX(-20deg); } }
+
+/* 5. Red-and-blue ring around a team photo on hover or keyboard focus */
+/* the resting shadow lists the same layers (invisible) so the ring fades in cleanly */
+.team-avatar {
+    box-shadow: 0 0 0 0 rgba(220, 28, 46, 0), 0 0 0 0 rgba(255, 255, 255, 0), 0 0 0 0 rgba(0, 61, 165, 0), var(--shadow-card);
+    transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+.team-member:hover .team-avatar,
+.team-member:focus-within .team-avatar {
+    box-shadow: 0 0 0 3px var(--remax-red), 0 0 0 6px #fff, 0 0 0 9px var(--remax-blue), var(--shadow-card);
+    transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-motion .hero-tagline::after { animation: none; display: none; }
+    .deal-strip-track { animation: none !important; }
+}
+@media print {
+    .deal-stamp { opacity: 1 !important; animation: none !important; }
+    .deal-strip { display: none !important; }
+}

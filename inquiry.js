@@ -301,15 +301,69 @@
         ui.sending();
         setBusy(form, true);
         return post(payload).then(function (delivered) {
+            // measure the button before the "sent" message can replace it
+            var from = form ? (submitButton(form) || form) : null;
             setBusy(form, false);
             if (delivered) {
                 ui.sent();
+                celebrate(from);
                 return 'sent';
             }
             ui.fallback(url);
             TUCInquiry.openMailto(url);
             return 'fallback';
         });
+    }
+
+    // ---- a short red, white and blue confetti burst once a lead is confirmed sent ----
+    // Only after the team's server says the lead arrived (never on the email-app fallback).
+    // Drawn on a throwaway canvas that ignores clicks and removes itself; skipped when the
+    // visitor has "reduce motion" turned on. Brand colours only, no logos.
+    function celebrate(fromEl) {
+        try {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (!document.body || !window.requestAnimationFrame) return;
+            var W = window.innerWidth, H = window.innerHeight;
+            var r = fromEl && fromEl.getBoundingClientRect ? fromEl.getBoundingClientRect() : null;
+            var ox = r && r.width ? r.left + r.width / 2 : W / 2;
+            var oy = r && r.height ? r.top + r.height / 2 : H / 3;
+            if (oy < 0 || oy > H) oy = H / 3;
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var canvas = document.createElement('canvas');
+            canvas.className = 'tuc-confetti';
+            canvas.setAttribute('aria-hidden', 'true');
+            canvas.width = W * dpr; canvas.height = H * dpr;
+            canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000';
+            document.body.appendChild(canvas);
+            var ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            var colours = ['#DC1C2E', '#003DA5', '#FFFFFF', '#DC1C2E', '#003DA5'];
+            var bits = [];
+            for (var i = 0; i < 90; i++) {
+                var a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+                var v = 6 + Math.random() * 7;
+                bits.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 6 + Math.random() * 5, h: 3 + Math.random() * 4,
+                    rot: Math.random() * 6.3, vr: (Math.random() - 0.5) * 0.35, c: colours[i % colours.length] });
+            }
+            var start = null, LIFE = 1700;
+            var frame = function (t) {
+                if (start === null) start = t;
+                var k = (t - start) / LIFE;
+                ctx.clearRect(0, 0, W, H);
+                if (k >= 1) { canvas.remove(); return; }
+                ctx.globalAlpha = k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3;
+                for (var j = 0; j < bits.length; j++) {
+                    var b = bits[j];
+                    b.vy += 0.32; b.vx *= 0.985; b.x += b.vx; b.y += b.vy; b.rot += b.vr;
+                    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot);
+                    ctx.fillStyle = b.c; ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+                    if (b.c === '#FFFFFF') { ctx.strokeStyle = 'rgba(6,43,110,.35)'; ctx.lineWidth = 0.75; ctx.strokeRect(-b.w / 2, -b.h / 2, b.w, b.h); }
+                    ctx.restore();
+                }
+                window.requestAnimationFrame(frame);
+            };
+            window.requestAnimationFrame(frame);
+        } catch (e) { /* decoration only: never let it get in the way of a lead */ }
     }
 
     // ---- extras added to every lead form ---------------------------------------
@@ -389,7 +443,8 @@
         sendLines: sendLines,
         enhance: enhanceAll,
         endpoint: endpoint,
-        openMailto: openMailto
+        openMailto: openMailto,
+        celebrate: celebrate
     };
     window.TUCInquiry = TUCInquiry;
 
