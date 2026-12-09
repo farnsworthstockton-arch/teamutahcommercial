@@ -82,18 +82,15 @@
   },
   {
     "address": "EM Commercial Corridor",
-    "parcel_id": "",
     "type": "Industrial Data",
-    "section": "FOR SALE",
+    "section": "PAST PROJECTS",
+    "status": "Closed",
     "acres": 90.81,
     "sf": null,
     "price": null,
     "photo": "photos/eagle-mtn-corridor/marked-abcde.png",
     "om": "https://marketedge.realnex.com/ePublish.aspx?propid=169603-1",
-    "crexi": "",
-    "loopnet": "",
-    "status": "Pending",
-    "priceDisplay": "Undisclosed"
+    "loopnet": ""
   },
   {
     "address": "Eagle Mountain Commercial",
@@ -111,18 +108,15 @@
   },
   {
     "address": "1900 N Piper Ln, Eagle Mountain",
-    "parcel_id": "",
     "type": "Industrial Land",
-    "section": "FOR SALE",
+    "section": "PAST PROJECTS",
+    "status": "Closed",
     "acres": 115.96,
     "sf": null,
     "price": null,
     "photo": "photos/piper-ln/1-auto-from-wfrmls.jpg",
     "om": "https://marketedge.realnex.com/ePublish.aspx?propid=169603-1",
-    "crexi": "https://www.crexi.com/properties/2313593/utah-11598-acre-corridor-commercial",
-    "loopnet": "",
-    "status": "Pending",
-    "priceDisplay": "Undisclosed"
+    "loopnet": ""
   },
   {
     "address": "210 E Main St, American Fork, UT",
@@ -277,18 +271,15 @@
   },
   {
     "address": "3000 Lake Mountain Rd",
-    "parcel_id": "",
     "type": "Ag. Land",
-    "section": "FOR SALE",
+    "section": "PAST PROJECTS",
+    "status": "Closed",
     "acres": 106.52,
     "sf": null,
     "price": null,
     "photo": "photos/lake-mountain-3000/916a4f043bee4e10a7ff3b011200f30b_3000x2000_resize (1).jpg",
     "om": "https://marketedge.realnex.com/ePublish.aspx?propid=169603-1",
-    "crexi": "https://www.crexi.com/properties/2313564/utah-106-acres-agricultural-to-develop",
-    "loopnet": "",
-    "status": "Pending",
-    "priceDisplay": "Undisclosed"
+    "loopnet": ""
   },
   {
     "address": "1145 Washington Blvd, Ogden",
